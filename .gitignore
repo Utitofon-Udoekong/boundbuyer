@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Build outputs
+dist/
+contracts/**/target/
+
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+.env.secret.pinata
+*.pem
+*.key
+credentials.json
+secrets/
+
+# Keep checked-in templates
+!.env.example
+!.env.secret.pinata.example
+
+# Runtime and generated artifacts
+output/
+data/live-delegation.json
+
+# Logs and coverage
+*.log
+coverage/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE and AI tooling
+.vscode/
+.cursor/
+.specstory/
+.agent/
+prompts/
+*.prompt.md

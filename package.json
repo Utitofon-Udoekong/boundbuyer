@@ -1,0 +1,58 @@
+{
+  "name": "t3-procurement-agent",
+  "version": "0.1.0",
+  "description": "Policy-bound delegated procurement agent built on Terminal 3 Agent Auth",
+  "type": "module",
+  "main": "./dist/index.js",
+  "bin": {
+    "t3-procure": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/cli.js",
+    "demo": "tsx src/cli.ts",
+    "demo:live": "cross-env T3_MODE=live tsx src/cli.ts",
+    "dev": "tsx watch src/cli.ts",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "setup:check": "tsx src/scripts/setup-check.ts",
+    "setup:identity": "tsx src/scripts/setup-identity.ts",
+    "setup:pinata": "npx hedera-t3n-plugin ipfs-submit-agent-card-pinata",
+    "setup:register": "tsx src/scripts/setup-register.ts",
+    "setup:delegation": "tsx src/scripts/setup-delegation.ts",
+    "setup:maps": "tsx src/scripts/setup-maps.ts",
+    "contract:build": "cargo build --release --target wasm32-wasip2 --manifest-path contracts/procurement-policy/Cargo.toml",
+    "contract:publish": "tsx src/scripts/publish-contract.ts"
+  },
+  "keywords": [
+    "terminal3",
+    "agent-auth",
+    "procurement",
+    "delegation",
+    "verifiable-credentials"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@hashgraph/sdk": "^2.74.0",
+    "@terminal3/ecdsa_vc": "^0.1.34",
+    "@terminal3/hedera-t3n-plugin": "^3.0.0",
+    "@terminal3/revoke_vc": "^0.1.33",
+    "@terminal3/t3n-sdk": "^3.5.0",
+    "@terminal3/vc_core": "^0.0.37",
+    "@terminal3/verify_vc": "^0.0.38",
+    "dotenv": "^16.6.1",
+    "hedera-agent-kit": "^3.4.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^20.17.0",
+    "cross-env": "^7.0.3",
+    "tsx": "^4.21.0",
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.6"
+  }
+}
