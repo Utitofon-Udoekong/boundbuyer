@@ -1,0 +1,22 @@
+{
+  "id": "urn:uuid:procurement-delegation-2026-06",
+  "type": ["VerifiableCredential", "ProcurementDelegation"],
+  "issuer": "did:t3n:sandbox:finance-manager-001",
+  "issuanceDate": "2026-06-04T00:00:00Z",
+  "expirationDate": "2026-06-30T23:59:59Z",
+  "credentialSubject": {
+    "id": "did:t3n:sandbox:finance-manager-001",
+    "agentDid": "did:t3n:sandbox:procurement-agent-001",
+    "maxSpendUsd": 500,
+    "allowedCategories": ["office-supplies", "software"],
+    "approverEmail": "finance@acme.example",
+    "purpose": "Q2 office refresh and team tooling within delegated limits"
+  },
+  "proof": {
+    "type": "JsonWebSignature2020",
+    "created": "2026-06-04T00:00:00Z",
+    "proofPurpose": "assertionMethod",
+    "verificationMethod": "did:t3n:sandbox:finance-manager-001#key-1",
+    "jws": "sandbox-proof-placeholder"
+  }
+}
