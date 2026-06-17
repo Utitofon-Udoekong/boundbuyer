@@ -11,7 +11,7 @@ function section(title: string): void {
   console.log(`\n=== ${title} ===`);
 }
 
-async function runDemo(): Promise<void> {
+export async function runDemo(): Promise<void> {
   section("T3 Policy-Bound Procurement Agent");
   console.log(modeBanner());
   console.log(

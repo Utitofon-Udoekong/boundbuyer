@@ -39,6 +39,15 @@ npm install
 npm run demo
 ```
 
+Or the **golden path** quickstart (same flow, labeled for reviewers):
+
+```bash
+npm install
+npm run golden-path
+```
+
+See [docs/GOLDEN-PATH.md](docs/GOLDEN-PATH.md) for the full delegated-agent quickstart (sandbox + live + demo script for T3).
+
 Runs without Hedera credentials:
 
 1. Loads sample delegation VC ($500, office-supplies + software)
@@ -110,6 +119,8 @@ data/
 |---------|-------------|
 | `npm run demo` | Sandbox demo |
 | `npm run demo:live` | Live demo (`T3_MODE=live`) |
+| `npm run golden-path` | Golden path quickstart (sandbox) |
+| `npm run golden-path:live` | Golden path quickstart (live + preflight) |
 | `npm run setup:check` | Preflight validation |
 | `npm run setup:identity` | Create agent identity |
 | `npm run setup:pinata` | Upload agent card |

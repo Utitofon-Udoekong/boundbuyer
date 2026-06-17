@@ -16,7 +16,7 @@ wit_bindgen::generate!({
 
 mod policy;
 
-pub const CONTRACT_VERSION: &str = "0.1.0";
+pub const CONTRACT_VERSION: &str = "0.1.2";
 
 struct Component;
 
@@ -37,6 +37,7 @@ export!(Component);
 pub struct EvaluatePurchaseInput {
     pub delegation_id: String,
     pub max_spend_usd: f64,
+    pub spent_usd: f64,
     pub allowed_categories: Vec<String>,
     pub purchase_category: String,
     pub purchase_total_usd: f64,

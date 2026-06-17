@@ -141,7 +141,7 @@ export class ProcurementAgent {
     const userDid = this.delegation.credentialSubject.id;
     const check = await this.t3.verifyUserProfileFields(userDid, [
       "email",
-      "company",
+      "employmentIndustry",
     ]);
 
     this.audit.record(

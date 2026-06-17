@@ -1,62 +1,14 @@
 use crate::{EvaluatePurchaseInput, EvaluatePurchaseOutput};
 
-const SPEND_MAP: &str = "spend";
-
-fn spend_key(delegation_id: &str) -> String {
-    format!("spent:{delegation_id}")
-}
-
 #[cfg(target_arch = "wasm32")]
-use crate::host::interfaces::{kv_store, logging};
-
-fn read_spent_usd(delegation_id: &str) -> Result<f64, String> {
-    let key = spend_key(delegation_id);
-
-    #[cfg(target_arch = "wasm32")]
-    {
-        match kv_store::get(SPEND_MAP, key.as_bytes()) {
-            Ok(Some(bytes)) => {
-                let value = String::from_utf8(bytes)
-                    .map_err(|_| "invalid spent encoding".to_string())?;
-                value
-                    .parse::<f64>()
-                    .map_err(|_| "invalid spent value".to_string())
-            }
-            Ok(None) => Ok(0.0),
-            Err(err) => Err(format!("kv read failed: {err}")),
-        }
-    }
-
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        let _ = key;
-        Ok(0.0)
-    }
-}
-
-fn write_spent_usd(delegation_id: &str, spent: f64) -> Result<(), String> {
-    let key = spend_key(delegation_id);
-    let value = format!("{spent:.2}");
-
-    #[cfg(target_arch = "wasm32")]
-    {
-        kv_store::put(SPEND_MAP, key.as_bytes(), value.as_bytes())
-            .map_err(|err| format!("kv write failed: {err}"))
-    }
-
-    #[cfg(not(target_arch = "wasm32"))]
-    {
-        let _ = (key, value);
-        Ok(())
-    }
-}
+use crate::host::interfaces::logging;
 
 pub fn evaluate_purchase(input: &[u8]) -> Result<Vec<u8>, String> {
     let req: EvaluatePurchaseInput = serde_json::from_slice(input)
         .map_err(|e| format!("evaluate-purchase: bad input: {e}"))?;
 
     let mut reasons: Vec<String> = Vec::new();
-    let spent_usd = read_spent_usd(&req.delegation_id)?;
+    let spent_usd = req.spent_usd.max(0.0);
     let remaining = (req.max_spend_usd - spent_usd).max(0.0);
 
     if req.agent_did != req.authorized_agent_did {
@@ -85,12 +37,13 @@ pub fn evaluate_purchase(input: &[u8]) -> Result<Vec<u8>, String> {
     }
 
     let approved = reasons.is_empty();
-    let mut updated_spent = spent_usd;
+    let updated_spent = if approved {
+        spent_usd + req.purchase_total_usd
+    } else {
+        spent_usd
+    };
 
     if approved {
-        updated_spent = spent_usd + req.purchase_total_usd;
-        write_spent_usd(&req.delegation_id, updated_spent)?;
-
         #[cfg(target_arch = "wasm32")]
         let _ = logging::info("purchase approved in TEE policy engine");
     } else {

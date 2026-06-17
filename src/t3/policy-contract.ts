@@ -12,6 +12,7 @@ export interface PolicyEvaluation extends PolicyResult {
 interface TeePolicyInput {
   delegation_id: string;
   max_spend_usd: number;
+  spent_usd: number;
   allowed_categories: string[];
   purchase_category: string;
   purchase_total_usd: number;
@@ -95,6 +96,7 @@ export class PolicyEvaluator {
         const teeResult = await evaluateInTee({
           delegation_id: this.delegation.id,
           max_spend_usd: this.delegation.credentialSubject.maxSpendUsd,
+          spent_usd: this.spentUsd,
           allowed_categories: this.delegation.credentialSubject.allowedCategories,
           purchase_category: request.quote.category,
           purchase_total_usd: request.quote.totalUsd,

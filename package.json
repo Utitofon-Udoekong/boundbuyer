@@ -12,7 +12,10 @@
     "start": "node dist/cli.js",
     "demo": "tsx src/cli.ts",
     "demo:live": "cross-env T3_MODE=live tsx src/cli.ts",
-    "dev": "tsx watch src/cli.ts",
+    "golden-path": "tsx src/scripts/golden-path.ts",
+    "golden-path:live": "cross-env T3_MODE=live tsx src/scripts/golden-path.ts",
+    "dev": "tsx src/interactive-cli.ts",
+    "dev:watch": "tsx watch src/interactive-cli.ts",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
@@ -45,7 +48,7 @@
     "@terminal3/vc_core": "^0.0.37",
     "@terminal3/verify_vc": "^0.0.38",
     "dotenv": "^16.6.1",
-    "hedera-agent-kit": "^3.4.0",
+    "hedera-agent-kit": "3.4.0",
     "zod": "^3.25.76"
   },
   "devDependencies": {
